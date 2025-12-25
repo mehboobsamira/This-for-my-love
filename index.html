@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever Yours — Mehboob ❤️ Kuchupuchu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Poppins,sans-serif;background:linear-gradient(120deg,#fff0f5,#ffe6f0);color:#222;}
+header{padding:24px;text-align:center;background:linear-gradient(90deg,#ff5fa2,#ff8cc6);color:white;}
+section{padding:20px;max-width:1000px;margin:auto;}
+.card{background:white;border-radius:16px;padding:18px;margin-bottom:20px;box-shadow:0 12px 30px rgba(0,0,0,0.1);}
+button{background:#ff5fa2;color:white;border:none;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;}
+.small{font-size:.9rem;color:#555}
+#memoryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px;}
+.memory{padding:14px;background:#fff4fa;border-radius:12px;cursor:pointer;text-align:center;font-size:1.3rem;}
+textarea{width:100%;border-radius:12px;padding:12px;border:1px solid #ddd;font-family:Poppins;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Forever Yours 💞</h1>
+<div class="small">From Mehboob to my Kuchupuchu 😋</div>
+</header>
+
+<section>
+
+<div class="card">
+<h2>💌 A Note for You</h2>
+<p>This little world is made just for you, Kuchupuchu.</p>
+</div>
+
+<div class="card">
+<h2>🎭 Guess My Heart</h2>
+<button onclick="guess('Correct 😘 You know me well.')">I hide emotions but feel deeply</button>
+<button onclick="guess('Wrong 😋 I am dramatic with you only.')">I am serious all the time</button>
+<p id="guessResult" class="small"></p>
+</div>
+
+<div class="card">
+<h2>🧠 Memory Flip</h2>
+<div id="memoryGrid"></div>
+<p class="small">Matches: <span id="matchCount">0</span>/4</p>
+</div>
+
+<div class="card">
+<h2>📓 Write to Me</h2>
+<textarea id="letter" rows="4" placeholder="Dear Mehboob..."></textarea><br><br>
+<button onclick="saveLetter()">Save</button>
+<p id="saveMsg" class="small"></p>
+</div>
+
+<div class="card">
+<h2>❓ Just One Question</h2>
+<p id="loveQ"></p>
+<input id="loveA" placeholder="Type your answer..." style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc"><br><br>
+<button onclick="submitLove()">Submit</button>
+<p id="loveMsg" class="small"></p>
+</div>
+
+</section>
+
+<script>
+const questions=[
+"Which moment with me makes you feel safest?",
+"What do I do that instantly calms you?",
+"When do you miss me the most?",
+"What part of me feels like home to you?",
+"What silent thing about me do you understand best?"
+];
+document.getElementById('loveQ').innerText=questions[Math.floor(Math.random()*questions.length)];
+
+function guess(msg){document.getElementById('guessResult').innerText=msg;}
+
+let emojis=['❤️','🌹','❤️','🌹','💞','✨','💞','✨'];
+emojis.sort(()=>Math.random()-0.5);
+let first=null,lock=false,matches=0;
+const grid=document.getElementById('memoryGrid');
+emojis.forEach(e=>{
+const d=document.createElement('div');
+d.className='memory';
+d.innerText='?';
+d.onclick=()=>{
+if(lock||d.innerText!=='?')return;
+d.innerText=e;
+if(!first){first=d;}
+else{
+lock=true;
+setTimeout(()=>{
+if(first.innerText===d.innerText){matches++;document.getElementById('matchCount').innerText=matches;}
+else{first.innerText='?';d.innerText='?';}
+first=null;lock=false;
+},600);
+}
+};
+grid.appendChild(d);
+});
+
+function saveLetter(){
+const t=document.getElementById('letter').value;
+if(!t)return;
+localStorage.setItem('letterForMehboob',t);
+document.getElementById('saveMsg').innerText='Saved with love 💗';
+}
+
+function submitLove(){
+const a=document.getElementById('loveA').value.trim();
+if(!a)return;
+document.getElementById('loveMsg').innerText='Your answer made me smile 😌';
+}
+</script>
+
+</body>
+</html>
